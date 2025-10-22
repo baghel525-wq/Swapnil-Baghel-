@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- PWA Manifest & Themeing -->
+    <meta name="theme-color" content="#1E293B" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon.svg">
+
+    <title>AI Forex Signal Generator</title>
+
+    <script>
+      // Prevents Flash of Incorrect Theme by setting the theme class before the page renders.
+      (function() {
+        try {
+          const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
+
+    <style>
+      :root {
+        --background: 248 250 252;
+        --foreground: 15 23 42;
+        --card: 255 255 255;
+        --card-foreground: 15 23 42;
+        --popover: 255 255 255;
+        --popover-foreground: 15 23 42;
+        --primary: 99 102 241;
+        --primary-foreground: 255 255 255;
+        --secondary: 241 245 249;
+        --secondary-foreground: 30 41 59;
+        --muted: 148 163 184;
+        --muted-foreground: 100 116 139;
+        --accent: 241 245 249;
+        --accent-foreground: 30 41 59;
+        --destructive: 239 68 68;
+        --destructive-foreground: 255 255 255;
+        --border: 226 232 240;
+        --input: 255 255 255;
+        --ring: 99 102 241;
+        --success: 34 197 94;
+        --warning: 245 158 11;
+        --danger: 239 68 68;
+      }
+
+      .dark {
+        --background: 30 41 59;
+        --foreground: 226 232 240;
+        --card: 51 65 85;
+        --card-foreground: 226 232 240;
+        --popover: 51 65 85;
+        --popover-foreground: 226 232 240;
+        --primary: 99 102 241;
+        --primary-foreground: 255 255 255;
+        --secondary: 71 85 105;
+        --secondary-foreground: 226 232 240;
+        --muted: 148 163 184;
+        --muted-foreground: 148 163 184;
+        --accent: 71 85 105;
+        --accent-foreground: 226 232 240;
+        --destructive: 239 68 68;
+        --destructive-foreground: 255 255 255;
+        --border: 71 85 105;
+        --input: 30 41 59;
+        --ring: 99 102 241;
+        --success: 34 197 94;
+        --warning: 245 158 11;
+        --danger: 239 68 68;
+      }
+    </style>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: 'rgb(var(--background) / <alpha-value>)',
+              foreground: 'rgb(var(--foreground) / <alpha-value>)',
+              card: 'rgb(var(--card) / <alpha-value>)',
+              'card-foreground': 'rgb(var(--card-foreground) / <alpha-value>)',
+              popover: 'rgb(var(--popover) / <alpha-value>)',
+              'popover-foreground': 'rgb(var(--popover-foreground) / <alpha-value>)',
+              primary: 'rgb(var(--primary) / <alpha-value>)',
+              'primary-foreground': 'rgb(var(--primary-foreground) / <alpha-value>)',
+              secondary: 'rgb(var(--secondary) / <alpha-value>)',
+              'secondary-foreground': 'rgb(var(--secondary-foreground) / <alpha-value>)',
+              muted: 'rgb(var(--muted) / <alpha-value>)',
+              'muted-foreground': 'rgb(var(--muted-foreground) / <alpha-value>)',
+              accent: 'rgb(var(--accent) / <alpha-value>)',
+              'accent-foreground': 'rgb(var(--accent-foreground) / <alpha-value>)',
+              destructive: 'rgb(var(--destructive) / <alpha-value>)',
+              'destructive-foreground': 'rgb(var(--destructive-foreground) / <alpha-value>)',
+              border: 'rgb(var(--border) / <alpha-value>)',
+              input: 'rgb(var(--input) / <alpha-value>)',
+              ring: 'rgb(var(--ring) / <alpha-value>)',
+              success: 'rgb(var(--success) / <alpha-value>)',
+              warning: 'rgb(var(--warning) / <alpha-value>)',
+              danger: 'rgb(var(--danger) / <alpha-value>)',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.546.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-background font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <!-- TradingView Widget BEGIN -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <!-- TradingView Widget END -->
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(registration => {
+              console.log('ServiceWorker registration successful with scope: ', registration.scope);
+            })
+            .catch(err => {
+              console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

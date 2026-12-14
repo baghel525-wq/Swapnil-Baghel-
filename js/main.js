@@ -132,3 +132,47 @@
   requestAnimationFrame(frame);
 })();
 
+
+// Footer share buttons
+(function () {
+  var url = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://octainitiatives.in/";
+  var title = "The OCTA Initiatives";
+  var text = "The OCTA Initiatives, Jabalpur: project proposals, studies, GIS mapping, systems and staff training for NGOs and organisations.";
+  var u = encodeURIComponent(url);
+  var links = {
+    whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
+    facebook: "https://www.facebook.com/sharer/sharer.php?u=" + u,
+    linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + u
+  };
+  document.querySelectorAll("[data-share]").forEach(function (a) { a.href = links[a.getAttribute("data-share")]; });
+
+  function say(box, msg) {
+    var m = box.querySelector(".share__msg");
+    if (m) m.textContent = msg;
+  }
+
+  // Phones get the system share sheet (WhatsApp, Instagram, Messages and so on)
+  document.querySelectorAll("[data-share-native]").forEach(function (btn) {
+    if (!navigator.share) return;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      navigator.share({ title: title, text: text, url: url }).catch(function () {});
+    });
+  });
+
+  document.querySelectorAll("[data-share-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = btn.closest(".share");
+      function fallback() {
+        var t = document.createElement("textarea");
+        t.value = url; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); say(box, "Link copied: " + url); }
+        catch (e) { say(box, url); }
+        t.remove();
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { say(box, "Link copied: " + url); }, fallback);
+      } else fallback();
+    });
+  });
+})();

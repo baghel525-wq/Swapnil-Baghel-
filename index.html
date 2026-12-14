@@ -1,153 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- PWA Manifest & Themeing -->
-    <meta name="theme-color" content="#1E293B" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/icon.svg">
-
-    <title>AI Forex Signal Generator</title>
-
-    <script>
-      // Prevents Flash of Incorrect Theme by setting the theme class before the page renders.
-      (function() {
-        try {
-          const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-          if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) { /* ignore */ }
-      })();
-    </script>
-
-    <style>
-      :root {
-        --background: 248 250 252;
-        --foreground: 15 23 42;
-        --card: 255 255 255;
-        --card-foreground: 15 23 42;
-        --popover: 255 255 255;
-        --popover-foreground: 15 23 42;
-        --primary: 99 102 241;
-        --primary-foreground: 255 255 255;
-        --secondary: 241 245 249;
-        --secondary-foreground: 30 41 59;
-        --muted: 148 163 184;
-        --muted-foreground: 100 116 139;
-        --accent: 241 245 249;
-        --accent-foreground: 30 41 59;
-        --destructive: 239 68 68;
-        --destructive-foreground: 255 255 255;
-        --border: 226 232 240;
-        --input: 255 255 255;
-        --ring: 99 102 241;
-        --success: 34 197 94;
-        --warning: 245 158 11;
-        --danger: 239 68 68;
-      }
-
-      .dark {
-        --background: 30 41 59;
-        --foreground: 226 232 240;
-        --card: 51 65 85;
-        --card-foreground: 226 232 240;
-        --popover: 51 65 85;
-        --popover-foreground: 226 232 240;
-        --primary: 99 102 241;
-        --primary-foreground: 255 255 255;
-        --secondary: 71 85 105;
-        --secondary-foreground: 226 232 240;
-        --muted: 148 163 184;
-        --muted-foreground: 148 163 184;
-        --accent: 71 85 105;
-        --accent-foreground: 226 232 240;
-        --destructive: 239 68 68;
-        --destructive-foreground: 255 255 255;
-        --border: 71 85 105;
-        --input: 30 41 59;
-        --ring: 99 102 241;
-        --success: 34 197 94;
-        --warning: 245 158 11;
-        --danger: 239 68 68;
-      }
-    </style>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              background: 'rgb(var(--background) / <alpha-value>)',
-              foreground: 'rgb(var(--foreground) / <alpha-value>)',
-              card: 'rgb(var(--card) / <alpha-value>)',
-              'card-foreground': 'rgb(var(--card-foreground) / <alpha-value>)',
-              popover: 'rgb(var(--popover) / <alpha-value>)',
-              'popover-foreground': 'rgb(var(--popover-foreground) / <alpha-value>)',
-              primary: 'rgb(var(--primary) / <alpha-value>)',
-              'primary-foreground': 'rgb(var(--primary-foreground) / <alpha-value>)',
-              secondary: 'rgb(var(--secondary) / <alpha-value>)',
-              'secondary-foreground': 'rgb(var(--secondary-foreground) / <alpha-value>)',
-              muted: 'rgb(var(--muted) / <alpha-value>)',
-              'muted-foreground': 'rgb(var(--muted-foreground) / <alpha-value>)',
-              accent: 'rgb(var(--accent) / <alpha-value>)',
-              'accent-foreground': 'rgb(var(--accent-foreground) / <alpha-value>)',
-              destructive: 'rgb(var(--destructive) / <alpha-value>)',
-              'destructive-foreground': 'rgb(var(--destructive-foreground) / <alpha-value>)',
-              border: 'rgb(var(--border) / <alpha-value>)',
-              input: 'rgb(var(--input) / <alpha-value>)',
-              ring: 'rgb(var(--ring) / <alpha-value>)',
-              success: 'rgb(var(--success) / <alpha-value>)',
-              warning: 'rgb(var(--warning) / <alpha-value>)',
-              danger: 'rgb(var(--danger) / <alpha-value>)',
-            },
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-            },
-          },
-        },
-      }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.546.0"
-  }
-}
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The OCTA Initiatives</title>
+  <meta name="description" content="The OCTA Initiatives is a Jabalpur-based team that helps NGOs and organisations with project proposals, baseline and endline studies, programme audits, GIS village maps, accounting and M&E systems, staff training, IEC material and videos.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-  <body class="bg-background font-sans">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-    <!-- TradingView Widget BEGIN -->
-    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-    <!-- TradingView Widget END -->
+<body>
 
-    <!-- PWA Service Worker Registration -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/service-worker.js')
-            .then(registration => {
-              console.log('ServiceWorker registration successful with scope: ', registration.scope);
-            })
-            .catch(err => {
-              console.log('ServiceWorker registration failed: ', err);
-            });
-        });
-      }
-    </script>
-  </body>
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="The OCTA Initiatives home">
+        <img src="assets/octa-logo.svg" alt="" class="brand__logo" width="58" height="58">
+        <span class="brand__text">
+          <span class="brand__name">The OCTA Initiatives</span>
+          <span class="brand__tagline">Organization Capacity &amp; Technical Advancement</span>
+        </span>
+      </a>
+
+
+      <nav class="nav" id="nav">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#certification">Certification</a>
+        <a href="#contact" class="btn btn--primary btn--sm">Contact us</a>
+      </nav>
+      <div class="header__tools">
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="kicker">Jabalpur, Madhya Pradesh</p>
+          <h1>We help organisations plan their work, measure it and run it well.</h1>
+          <p class="lead">Project proposals, studies, mapping, system strengthening, staff training and IEC films for grassroots organisations and funding partners.</p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--primary">Talk to us</a>
+            <a href="services.html" class="btn btn--ghost">See our services</a>
+          </div>
+        </div>
+
+        <aside class="hero__panel" aria-labelledby="recent-title">
+          <h2 class="panel__title" id="recent-title">Recent work</h2>
+          <ul class="worklist">
+            <li><strong>Baseline survey</strong></li>
+            <li><strong>Midline assessment</strong></li>
+            <li><strong>Endline assessment</strong></li>
+            <li><strong>Project work audit</strong>Quality, quantity and financial</li>
+            <li><strong>Village resource mapping</strong>and GIS-based baseline study</li>
+            <li><strong>IEC material</strong>Films for YouTube</li>
+          </ul>
+          <a href="services.html" class="panel__more">All services &rarr;</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section section--dark" id="services">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">Services</p>
+          <h2>What we do</h2>
+          <p>Most of our work falls into four areas. Many clients start with one and come back for another.</p>
+        </div>
+        <div class="cards cards--4">
+          <article class="card">
+            <span class="card__num">1</span>
+            <h3>Proposals and assessments</h3>
+            <ul class="card__list">
+              <li>Project proposals</li>
+              <li>Baseline studies</li>
+              <li>Midline assessments</li>
+              <li>Endline assessments</li>
+              <li>Programme audit and third-party monitoring</li>
+            </ul>
+            <a href="services.html#assessments" class="card__link">Details</a>
+          </article>
+          <article class="card">
+            <span class="card__num">2</span>
+            <h3>GIS mapping</h3>
+            <ul class="card__list">
+              <li>Village and resource maps</li>
+              <li>Beneficiary mapping</li>
+              <li>Maps for reports</li>
+            </ul>
+            <a href="services.html#gis" class="card__link">Details</a>
+          </article>
+          <article class="card">
+            <span class="card__num">3</span>
+            <h3>Systems and staff capacity</h3>
+            <ul class="card__list">
+              <li>M&amp;E system design</li>
+              <li>Accounting system</li>
+              <li>Software and MIS</li>
+              <li>Documentation system</li>
+              <li>Staff capacity building</li>
+              <li>Project and thematic training</li>
+            </ul>
+            <a href="services.html#policies" class="card__link">Details</a>
+          </article>
+          <article class="card">
+            <span class="card__num">4</span>
+            <h3>IEC material and videos</h3>
+            <ul class="card__list">
+              <li>IEC material</li>
+              <li>Training and awareness films</li>
+              <li>Programme films</li>
+              <li>Video evidence of work</li>
+            </ul>
+            <a href="services.html#iec" class="card__link">Details</a>
+          </article>
+        </div>
+        <div class="themes">
+          <h3 class="themes__title">Themes we work in</h3>
+          <ul class="themes__list">
+            <li>Agriculture</li>
+            <li>Watershed</li>
+            <li>Livelihood</li>
+            <li>Women empowerment</li>
+            <li>Health</li>
+            <li>Waste management</li>
+          </ul>
+        </div>
+        <div class="services-more">
+          <a href="services.html" class="btn btn--light">Read about all services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div>
+          <p class="kicker">About us</p>
+          <h2>A small team that stays with the work</h2>
+          <p>The OCTA Initiatives is based in Jabalpur, Madhya Pradesh. We work with NGOs, CSR programmes and growing organisations, mostly on rural development projects.</p>
+          <p>We are a small team, so you deal directly with the people doing the work, from the first meeting to the final report.</p>
+        </div>
+        <div>
+          <h3>Why "OCTA"</h3>
+          <p>Octa means eight. We look at every organisation through the same eight areas, and they shape both our advice and our workplace certification.</p>
+          <ol class="pillars">
+            <li>Leadership and trust</li>
+            <li>Fairness and inclusion</li>
+            <li>Learning and growth</li>
+            <li>Staff well-being</li>
+            <li>Processes and systems</li>
+            <li>Technology readiness</li>
+            <li>New ideas</li>
+            <li>Purpose and impact</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certification -->
+    <section class="section section--tint" id="certification">
+      <div class="container cert">
+        <div>
+          <p class="kicker">OCTA Workplace Certification</p>
+          <h2>How certification works</h2>
+          <p class="cert__note">Launching in 2027. Write to us to be among the first organisations.</p>
+          <p>The result is based on what your staff tell us, not on what the management says about itself.</p>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num">1</span>
+              <h3>Register</h3>
+              <p>Send us a few details about your organisation and pick a month for the survey.</p>
+            </li>
+            <li class="step">
+              <span class="step__num">2</span>
+              <h3>Staff survey</h3>
+              <p>Your staff answer a short, confidential survey. Management does not see individual answers.</p>
+            </li>
+            <li class="step">
+              <span class="step__num">3</span>
+              <h3>Policy and systems review</h3>
+              <p>We go through your HR practices, policies and systems with your team.</p>
+            </li>
+            <li class="step">
+              <span class="step__num">4</span>
+              <h3>Result and report</h3>
+              <p>Every organisation gets a report. Those that meet the standard are certified for one year.</p>
+            </li>
+          </ol>
+          <a href="#contact" class="btn btn--primary">Ask about certification</a>
+        </div>
+        <div class="cert__side">
+          <div class="badge-card">
+            <img src="assets/octa-logo.svg" alt="" width="96" height="96">
+            <span class="badge-card__label">OCTA Certified</span>
+            <span class="badge-card__title">Great Workplace</span>
+          </div>
+          <h3 class="cert__subhead">What you get</h3>
+          <ul class="benefit-list">
+            <li>A clear report on what is working and what is not</li>
+            <li>The certification badge to use in hiring and reports</li>
+            <li>A meeting with your leadership to go through the results</li>
+            <li>A practical plan to improve</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="cta" id="contact">
+      <div class="container cta__inner">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Tell us what you are working on</h2>
+          <p>Write to us about your project and we will get back to you within a day.</p>
+          <ul class="contact-lines">
+            <li data-email-row hidden>Email: <a data-email href="#"></a></li>
+            <li>Office: Near Gadha, Jabalpur, Madhya Pradesh</li>
+          </ul>
+        </div>
+        <form class="cta__form" id="contact-form" hidden>
+          <label class="sr-only" for="c-name">Your name</label>
+          <input type="text" id="c-name" name="name" placeholder="Your name" required>
+          <label class="sr-only" for="c-phone">Phone or email</label>
+          <input type="text" id="c-phone" name="contact" placeholder="Phone or email" required>
+          <label class="sr-only" for="c-org">Organisation</label>
+          <input type="text" id="c-org" name="org" placeholder="Organisation" class="full">
+          <label class="sr-only" for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" placeholder="What do you need help with?" required></textarea>
+          <button type="submit" class="btn btn--light">Send email</button>
+          <p class="cta__msg" id="contact-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#top" class="brand brand--footer">
+          <img src="assets/octa-logo.svg" alt="" class="brand__logo" width="44" height="44">
+          <span class="brand__text">
+            <span class="brand__name">The OCTA Initiatives</span>
+            <span class="brand__tagline">Organization Capacity &amp; Technical Advancement</span>
+          </span>
+        </a>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="services.html">Services</a>
+        <a href="#about">About</a>
+        <a href="#certification">Certification</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Near Gadha, Jabalpur<br>Madhya Pradesh</p>
+        <a data-email href="#" hidden></a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year"></span> The OCTA Initiatives</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

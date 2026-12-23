@@ -28,7 +28,7 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // Office email. The email lines and the contact form show only once this is filled in.
-  var EMAIL = "octainatiatives@outlook.com";
+  var EMAIL = "swapnilbaghel@octainitiatives.co.in";
   document.querySelectorAll("[data-email]").forEach(function (a) {
     if (!EMAIL) return;
     a.href = "mailto:" + EMAIL;

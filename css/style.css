@@ -387,3 +387,25 @@ body { background: var(--cream); }
 .share__msg { min-height: 1.2em; margin-top: .5rem; font-size: .82rem; color: var(--gold-light); }
 @media (max-width: 1000px) { .footer__grid { grid-template-columns: 1fr 1fr 1fr; } .footer__grid > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr 1fr; } .share { grid-column: 1 / -1; } }
+
+/* Brand lockup to match the logo artwork: green name, gold rule, gold italic tagline */
+.brand__text { display: inline-flex; width: max-content; max-width: 100%; }
+.brand__name {
+  font-family: var(--sans); font-weight: 800; letter-spacing: .02em;
+  background: linear-gradient(180deg, #1f9a68 0%, #0f6b44 55%, #0a5235 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: .22rem; border-bottom: 2px solid var(--gold);
+}
+.brand__tagline { color: var(--gold); font-style: italic; font-weight: 700; margin-top: .25rem; letter-spacing: .01em; }
+.brand--footer .brand__name { background: none; color: #fff; -webkit-text-fill-color: #fff; border-bottom-color: var(--gold-light); }
+.brand--footer .brand__tagline { color: var(--gold-light); }
+@media (max-width: 380px) {
+  .brand__name { font-size: .9rem; }
+  .brand__tagline { display: block; font-size: .56rem; }
+}
+.brand__name { font-size: 1.45rem; }
+@media (max-width: 520px) { .brand__name { font-size: 1.02rem; } }
+@media (max-width: 380px) { .brand__name { font-size: .9rem; } }
+.footer__grid > * { min-width: 0; }
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
+.footer .brand--footer { display: flex; flex-wrap: nowrap; } .brand--footer .brand__text { width: auto; min-width: 0; } .brand--footer .brand__name { font-size: 1.05rem; }

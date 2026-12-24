@@ -409,3 +409,13 @@ body { background: var(--cream); }
 .footer__grid > * { min-width: 0; }
 .footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .footer .brand--footer { display: flex; flex-wrap: nowrap; } .brand--footer .brand__text { width: auto; min-width: 0; } .brand--footer .brand__name { font-size: 1.05rem; }
+
+/* GIS section: project-cycle chips, stage labels and the dashboard card */
+.gis-cycle { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.gis-cycle li { font-size: .78rem; font-weight: 600; color: var(--green-dark); background: var(--paper, #fff); border: 1px solid rgba(15, 107, 86, .25); border-radius: 999px; padding: .25rem .7rem; }
+.gis-cycle li:not(:last-child)::after { content: "→"; margin-left: .45rem; color: var(--gold); }
+.svc-item__stage { margin: 0 0 .35rem !important; font-size: .72rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.svc-item--feature { background: linear-gradient(135deg, var(--deep) 0%, var(--green-dark) 100%); border-color: transparent; color: #e4ece9; }
+.svc-item--feature h3 { color: #fff; }
+.svc-item--feature p { color: #d3e0db; }
+.svc-item--feature .svc-item__stage { color: var(--gold-light); }

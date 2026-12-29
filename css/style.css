@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .nav-toggle { display: none; background: none; border: 0; padding: 9px 10px; margin-right: -10px; cursor: pointer; border-radius: 6px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; transition: transform .2s, opacity .2s; }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .nav-toggle { display: block; }
   .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--cream); border-bottom: 1px solid var(--line); padding: .3rem 18px 1.2rem; display: none; max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto; box-shadow: 0 14px 24px rgba(6, 60, 40, .1); }
   .nav.is-open { display: flex; }
@@ -306,7 +306,7 @@ body { background: var(--cream); }
 .header { background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--line); }
 .header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--green), var(--gold)); }
 .nav a:not(.btn):hover, .nav a[aria-current="page"] { border-bottom-color: var(--gold); }
-@media (max-width: 960px) { .nav { background: #fff; } }
+@media (max-width: 1120px) { .nav { background: #fff; } }
 
 /* Buttons */
 .btn--primary { background: var(--green); box-shadow: 0 4px 14px rgba(15, 107, 86, .22); }
@@ -415,3 +415,27 @@ body { background: var(--cream); }
 .gis-cycle li { font-size: .78rem; font-weight: 600; color: var(--green-dark); background: var(--paper, #fff); border: 1px solid rgba(15, 107, 86, .25); border-radius: 999px; padding: .25rem .7rem; }
 .gis-cycle li:not(:last-child)::after { content: "→"; margin-left: .45rem; color: var(--gold); }
 .svc-item__stage { margin: 0 0 .35rem !important; font-size: .72rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+
+/* Vision, mission, core principles and founder's statement */
+.section--vision { background: #fff; border-bottom: 1px solid var(--line); }
+.vision__text { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.38; max-width: 52rem; margin: .4rem 0 0; text-wrap: pretty; }
+.mission__lead { font-size: clamp(1.15rem, 2.1vw, 1.5rem); line-height: 1.45; font-weight: 600; margin: .4rem 0 0; text-wrap: pretty; }
+.mission__body p { font-size: 1.05rem; margin: 0; padding-top: 2.1rem; }
+.principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.principle { background: #fff; border: 1px solid var(--line); border-top: 3px solid transparent; border-radius: 10px; padding: 1.4rem 1.3rem; transition: border-color .2s, box-shadow .2s; }
+.principle:hover { border-top-color: var(--gold); box-shadow: var(--shadow); }
+.principle__num { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--gold-soft); color: #8a6519; font-weight: 700; margin-bottom: .8rem; }
+.principle h3 { margin: 0 0 .35rem; }
+.principle p { margin: 0; font-size: .93rem; color: var(--muted); }
+.founder { background: #fff; border-top: 1px solid var(--line); }
+.founder__grid { display: grid; grid-template-columns: 16rem 1fr; gap: 3rem; align-items: center; }
+.founder__photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.founder__quote { margin: .6rem 0 0; max-width: 54rem; }
+.founder__quote blockquote { margin: 0; padding-left: 1.5rem; border-left: 4px solid var(--gold); }
+.founder__quote blockquote p { margin: 0; font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: clamp(1.5rem, 3.4vw, 2.5rem); line-height: 1.25; text-wrap: balance; }
+.founder__quote figcaption { margin-top: 1.4rem; padding-left: 1.5rem; display: flex; flex-direction: column; gap: .15rem; }
+.founder__name { font-weight: 700; color: var(--ink); font-size: 1.1rem; }
+.founder__role { color: var(--muted); font-size: .95rem; }
+@media (max-width: 1100px) { .principles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .mission__body p { padding-top: 0; } .founder__grid { grid-template-columns: 1fr; gap: 1.8rem; } .founder__photo { max-width: 14rem; } }
+@media (max-width: 560px) { .principles { grid-template-columns: 1fr; } }

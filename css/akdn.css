@@ -121,3 +121,8 @@
 .footer .share__links a, .share__links button { color: #2b3b38; border-color: #cfcac1; }
 .footer .share__links a:hover, .share__links button:hover { color: var(--teal); border-color: var(--teal); background: #fff; }
 .share__msg { color: var(--teal); }
+
+/* List inside a service card (donor-ready training) */
+.svc-list { margin: .7rem 0 .9rem; padding-left: 1.1rem; font-size: .95rem; display: grid; gap: .35rem; }
+.svc-list strong { color: var(--ink); }
+.svc-item .svc-list + p { margin-top: 0; }

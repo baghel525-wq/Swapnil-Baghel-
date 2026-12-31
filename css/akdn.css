@@ -22,11 +22,12 @@
 .hero.hero--photo { position: relative; min-height: min(78vh, 620px); display: flex; align-items: flex-end; padding: 0; background: var(--teal-dark); color: #fff; }
 .hero--photo::after { display: none; }
 .hero__bg { position: absolute; inset: 0; background: var(--contour) center / cover, linear-gradient(125deg, #5f7f63 0%, #2f6a5e 45%, #1d4f57 70%, #7d6a48 100%); }
-/* To use a real photo: add assets/hero.jpg and uncomment the next line. */
-/* .hero__bg { background: url("../assets/hero.jpg") center / cover; } */
-.hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 100%); }
+.hero__bg { background: url("../assets/hero-team.jpg") right top / auto 100% no-repeat, #0a4644; }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,.18) 100%); }
+@media (max-width: 900px) { .hero__bg { background-size: cover; background-position: 60% top; } .hero__bg::after { background: linear-gradient(180deg, rgba(10,70,68,.15) 0%, rgba(10,70,68,.6) 45%, rgba(10,70,68,.95) 100%); } }
 .hero--photo .hero__inner { display: block; position: relative; z-index: 1; padding-top: 6rem; padding-bottom: 3.6rem; }
-.hero--photo .hero__copy { max-width: 46rem; }
+.hero--photo .hero__copy { max-width: 34rem; }
+@media (min-width: 901px) { .hero--photo .hero__copy { max-width: 33rem; } }
 .hero--photo .kicker { color: var(--gold-light); }
 .hero--photo h1 { color: #fff; font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.12; margin-bottom: .8rem; }
 .hero--photo .lead { color: rgba(255,255,255,.9); }

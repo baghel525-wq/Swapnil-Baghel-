@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/akdn.css">
 </head>
 <body>
 
@@ -54,30 +55,38 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero hero--photo">
+      <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="kicker">Development Systems Strengthening &amp; Institutional Support</p>
-          <h1>We help organisations plan their work, measure it and run it well.</h1>
-          <p class="lead">Project proposals, studies, mapping, system strengthening, staff training and IEC films for grassroots organisations and funding partners.</p>
+          <h1>We strengthen the systems behind development.</h1>
+          <p class="lead">Project proposals, studies, GIS mapping, system strengthening, staff training and IEC films for grassroots organisations and funding partners.</p>
           <div class="hero__actions">
             <a href="#contact" class="btn btn--primary">Talk to us</a>
-            <a href="services.html" class="btn btn--ghost">See our services</a>
+            <a href="services.html" class="btn btn--ghost">See our services &rarr;</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <aside class="hero__panel" aria-labelledby="recent-title">
-          <h2 class="panel__title" id="recent-title">Recent work</h2>
-          <ul class="worklist">
-            <li><strong>Baseline survey</strong></li>
-            <li><strong>Midline assessment</strong></li>
-            <li><strong>Endline assessment</strong></li>
-            <li><strong>Project work audit</strong>Quality, quantity and financial</li>
-            <li><strong>Village resource mapping</strong>and GIS-based baseline study</li>
-            <li><strong>IEC material</strong>Films for YouTube</li>
-          </ul>
-          <a href="services.html" class="panel__more">All services &rarr;</a>
-        </aside>
+    <!-- Recent work -->
+    <section class="brief" aria-labelledby="recent-title">
+      <div class="container">
+        <div class="brief__head">
+          <div class="brief__title">
+            <h2 id="recent-title">Recent work</h2>
+            <p>What organisations ask us for most</p>
+          </div>
+          <a href="services.html" class="brief__more">All services &rarr;</a>
+        </div>
+        <ul class="brief__row">
+          <li><span>Assessment</span>Baseline survey</li>
+          <li><span>Assessment</span>Midline and endline assessment</li>
+          <li><span>Audit</span>Project work audit: quality, quantity and financial</li>
+          <li><span>GIS</span>Village resource mapping and GIS-based baseline study</li>
+          <li><span>IEC</span>IEC material and films for YouTube</li>
+        </ul>
       </div>
     </section>
 
@@ -86,6 +95,11 @@
       <div class="container">
         <p class="kicker">Our Vision</p>
         <p class="vision__text">To build a trusted and credible development ecosystem where strong institutions, transparent systems and meaningful partnerships drive accountable and sustainable development.</p>
+        <ul class="stats">
+          <li><strong>6</strong>stages in our GIS-based project cycle, from baseline to endline</li>
+          <li><strong>8</strong>core principles that guide every piece of work</li>
+          <li><strong>4</strong>service areas: assessments, GIS, systems and IEC</li>
+        </ul>
       </div>
     </section>
 
@@ -174,60 +188,65 @@
     </section>
 
     <!-- Services -->
-    <section class="section section--dark" id="services">
+    <section class="section section--areas" id="services">
       <div class="container">
         <div class="section__head">
           <p class="kicker">Services</p>
           <h2>What we do</h2>
           <p>Most of our work falls into four areas. Many clients start with one and come back for another.</p>
         </div>
-        <div class="cards cards--4">
-          <article class="card">
-            <span class="card__num">1</span>
+        <div class="area">
+          <div class="area__head">
             <h3>Proposals and assessments</h3>
-            <ul class="card__list">
-              <li>Project proposals</li>
-              <li>Baseline studies</li>
-              <li>Midline assessments</li>
-              <li>Endline assessments</li>
-              <li>Programme audit and third-party monitoring</li>
-            </ul>
-            <a href="services.html#assessments" class="card__link">Details</a>
-          </article>
-          <article class="card">
-            <span class="card__num">2</span>
+            <p>Proposals, studies and independent checks that show what a programme has achieved.</p>
+            <a href="services.html#assessments" class="area__link">Details &rarr;</a>
+          </div>
+          <ul class="tiles">
+              <li class="tile tile--a" style="background-image:url(assets/tiles/a1.jpg)"><span>Project proposals</span></li>
+              <li class="tile tile--a" style="background-image:url(assets/tiles/a2.jpg)"><span>Baseline studies</span></li>
+              <li class="tile tile--a" style="background-image:url(assets/tiles/a3.jpg)"><span>Midline and endline assessments</span></li>
+              <li class="tile tile--a" style="background-image:url(assets/tiles/a4.jpg)"><span>Programme audit and third-party monitoring</span></li>
+          </ul>
+        </div>
+        <div class="area">
+          <div class="area__head">
             <h3>GIS mapping</h3>
-            <ul class="card__list">
-              <li>GIS baseline, midline and endline</li>
-              <li>GIS-based planning and quarterly monitoring</li>
-              <li>Project dashboard for donors</li>
-            </ul>
-            <a href="services.html#gis" class="card__link">Details</a>
-          </article>
-          <article class="card">
-            <span class="card__num">3</span>
+            <p>Every project on the map, from the first baseline to the last endline.</p>
+            <a href="services.html#gis" class="area__link">Details &rarr;</a>
+          </div>
+          <ul class="tiles">
+              <li class="tile tile--b" style="background-image:url(assets/tiles/b1.jpg)"><span>GIS baseline, midline and endline</span></li>
+              <li class="tile tile--b" style="background-image:url(assets/tiles/b2.jpg)"><span>GIS-based PRA, planning and quarterly monitoring</span></li>
+              <li class="tile tile--b" style="background-image:url(assets/tiles/b3.jpg)"><span>Project dashboard for donors</span></li>
+          </ul>
+        </div>
+        <div class="area">
+          <div class="area__head">
             <h3>Systems and staff capacity</h3>
-            <ul class="card__list">
-              <li>M&amp;E system design</li>
-              <li>Accounting system</li>
-              <li>Software and MIS</li>
-              <li>Documentation system</li>
-              <li>Staff capacity building</li>
-              <li>Project and thematic training</li>
-            </ul>
-            <a href="services.html#policies" class="card__link">Details</a>
-          </article>
-          <article class="card">
-            <span class="card__num">4</span>
+            <p>M&amp;E, accounts, software and documentation, and training that gets staff ready for what each funding partner expects.</p>
+            <a href="services.html#policies" class="area__link">Details &rarr;</a>
+          </div>
+          <ul class="tiles">
+              <li class="tile tile--c" style="background-image:url(assets/tiles/c1.jpg)"><span>M&amp;E system design</span></li>
+              <li class="tile tile--c" style="background-image:url(assets/tiles/c2.jpg)"><span>Accounting system</span></li>
+              <li class="tile tile--c" style="background-image:url(assets/tiles/c3.jpg)"><span>Software and MIS</span></li>
+              <li class="tile tile--c" style="background-image:url(assets/tiles/c4.jpg)"><span>Documentation system</span></li>
+              <li class="tile tile--c" style="background-image:url(assets/tiles/c5.jpg)"><span>Staff capacity building</span></li>
+              <li class="tile tile--c" style="background-image:url(assets/tiles/c6.jpg)"><span>Project and thematic training as per the funding partner</span></li>
+          </ul>
+        </div>
+        <div class="area">
+          <div class="area__head">
             <h3>IEC material and videos</h3>
-            <ul class="card__list">
-              <li>IEC material</li>
-              <li>Training and awareness films</li>
-              <li>Programme films</li>
-              <li>Video evidence of work</li>
-            </ul>
-            <a href="services.html#iec" class="card__link">Details</a>
-          </article>
+            <p>Films and material for training, awareness and reporting.</p>
+            <a href="services.html#iec" class="area__link">Details &rarr;</a>
+          </div>
+          <ul class="tiles">
+              <li class="tile tile--d" style="background-image:url(assets/tiles/d1.jpg)"><span>IEC material</span></li>
+              <li class="tile tile--d" style="background-image:url(assets/tiles/d2.jpg)"><span>Training and awareness films</span></li>
+              <li class="tile tile--d" style="background-image:url(assets/tiles/d3.jpg)"><span>Programme films</span></li>
+              <li class="tile tile--d" style="background-image:url(assets/tiles/d4.jpg)"><span>Video evidence of work</span></li>
+          </ul>
         </div>
         <div class="themes">
           <h3 class="themes__title">Themes we work in</h3>
@@ -239,9 +258,6 @@
             <li>Health</li>
             <li>Waste management</li>
           </ul>
-        </div>
-        <div class="services-more">
-          <a href="services.html" class="btn btn--light">Read about all services</a>
         </div>
       </div>
     </section>
